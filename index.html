@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Generate harmonized palettes, check text readability, and export reusable CSS and JSON color tokens in your browser.">
+  <title>Chroma Deck · Palette studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a href="#studio" class="skip">Skip to palette</a>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="favicon.svg" width="44" height="41" alt="">Chroma Deck</div>
+      <div class="actions">
+        <button id="undo" class="bare" aria-label="Undo" title="Undo (Ctrl or Cmd + Z)" disabled><span data-icon="undo"></span></button>
+        <button id="redo" class="bare" aria-label="Redo" title="Redo (Ctrl or Cmd + Shift + Z)" disabled><span data-icon="redo"></span></button>
+        <span class="rule"></span>
+        <button class="pill outline" id="export"><span data-icon="download"></span>Export<span class="wide"> palette</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="studio">
+    <div class="topline">
+      <div>
+        <h1>Palette <em>studio</em></h1>
+        <p>Lock the colors you like, then shuffle the rest.</p>
+      </div>
+      <div class="controls">
+        <label class="harmony"><span data-icon="harmony"></span>
+          <select id="mode" aria-label="Color harmony">
+            <option>Studio mix</option><option>Analogous</option><option>Complementary</option>
+            <option>Triadic</option><option>Monochrome</option>
+          </select>
+          <span data-icon="down"></span>
+        </label>
+        <button class="pill filled" id="generate" title="Generate a palette (Space)"><span data-icon="shuffle"></span>Generate<kbd>Space</kbd></button>
+      </div>
+    </div>
+    <section class="deck" aria-label="Palette colors" id="deck"></section>
+    <section id="lab" aria-labelledby="lab-title">
+      <div class="lab-settings">
+        <h2 id="lab-title">Contrast lab</h2>
+        <p>Check text against any background in your deck.</p>
+        <div class="pair">
+          <label>Text
+            <span class="select-color"><i></i><select id="ink" aria-label="Text color"></select><span data-icon="down"></span></span>
+          </label>
+          <button type="button" id="swap" class="bare" title="Swap text and background" aria-label="Swap text and background"><span data-icon="swap"></span></button>
+          <label>Background
+            <span class="select-color"><i></i><select id="surface" aria-label="Background color"></select><span data-icon="down"></span></span>
+          </label>
+        </div>
+        <div class="scores">
+          <strong id="ratio" aria-live="polite"></strong>
+          <div id="levels"></div>
+        </div>
+        <div id="suggestion" hidden>
+          <button id="improve" class="pill outline"></button>
+          <small id="suggestion-help"></small>
+        </div>
+      </div>
+      <div class="sample" id="sample">
+        <div class="sample-mark" aria-hidden="true">✳</div>
+        <h3>Make it <em>legible.</em></h3>
+        <p>Small details make a big difference. Test your colors at more than one size.</p>
+      </div>
+    </section>
+    <details>
+      <summary>How are the contrast scores calculated?</summary>
+      <p>For opaque sRGB colors, the WCAG 2 contrast ratio ranges from 1:1 to 21:1. AA requires at least 4.5:1 for normal text and 3:1 for large text (18 pt or 14 pt bold). AAA requires 7:1 for normal text and 4.5:1 for large text. Passes use the full ratio. Displayed values are rounded.</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>Chroma Deck by AhhcilShh</span><a href="https://github.com/AhhcilShh/chroma-deck">View on GitHub <span data-icon="arrow"></span></a></footer>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <div class="dialog-title"><h2 id="edit-title">Edit color</h2><button class="bare close" type="button" aria-label="Close editor"><span data-icon="close"></span></button></div>
+      <label class="picker">Choose color<input type="color" id="picker"></label>
+      <label>Hex value<input id="hex" type="text" autocomplete="off" spellcheck="false" maxlength="7" required></label>
+      <p role="alert" id="error"></p>
+      <div class="dialog-actions"><button type="button" class="pill outline close">Cancel</button><button class="pill filled">Apply color</button></div>
+    </form>
+  </dialog>
+  <dialog id="exporter" aria-labelledby="export-title">
+    <div class="dialog-title"><h2 id="export-title">Export palette</h2><button class="bare close" type="button" aria-label="Close export"><span data-icon="close"></span></button></div>
+    <label>Format<select id="format"><option value="css">CSS variables</option><option value="json">JSON tokens</option></select></label>
+    <textarea id="code" aria-label="Exported tokens" readonly rows="7" spellcheck="false"></textarea>
+    <div class="dialog-actions"><button class="pill outline" id="copy-code">Copy code</button><button class="pill filled" id="download">Download CSS</button></div>
+  </dialog>
+  <p id="notice" role="status" hidden></p>
+</body>
+</html>

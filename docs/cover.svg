@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 328" width="1100" height="328" role="img" aria-labelledby="title">
+  <title id="title">Chroma Deck. Five editable color swatches.</title>
+  <rect width="1100" height="328" rx="22" fill="#f6f4ec"/>
+  <g fill="#202021" font-family="Arial, sans-serif">
+    <text x="47" y="106" font-family="monospace" font-size="15" letter-spacing="3">PALETTE STUDIO</text>
+    <text x="41" y="189" font-size="77" font-weight="700" letter-spacing="-4">Chroma</text>
+    <text x="44" y="258" font-size="79" font-family="Georgia, serif" font-style="italic" letter-spacing="-3">Deck</text>
+  </g>
+  <g font-family="monospace" font-size="17">
+    <g transform="translate(390 43) rotate(-8 65 120)" fill="white">
+      <rect width="132" height="239" rx="14" fill="#323080"/><text x="18" y="216">#323080</text>
+      <circle cx="40" cy="45" r="21" fill="none" stroke="white" stroke-width="2"/>
+    </g>
+    <g transform="translate(522 37) rotate(-3 65 120)">
+      <rect width="132" height="239" rx="14" fill="#8470F5"/><text x="18" y="216">#8470F5</text>
+      <path d="M20 65L40 24L60 65Z" fill="none" stroke="black" stroke-width="2"/>
+    </g>
+    <g transform="translate(654 36)">
+      <rect width="132" height="239" rx="14" fill="#F2B7D8"/><text x="18" y="216">#F2B7D8</text>
+      <path d="M20 25H60V65H20Z" stroke="black" fill="none" stroke-width="2"/>
+    </g>
+    <g transform="translate(786 39) rotate(4 65 120)">
+      <rect width="132" height="239" rx="14" fill="#FF6946"/><text x="18" y="216">#FF6946</text>
+      <path d="M40 21L63 45L40 69L17 45Z" stroke="black" fill="none" stroke-width="2"/>
+    </g>
+    <g transform="translate(916 48) rotate(9 65 120)">
+      <rect width="132" height="239" rx="14" fill="#E5EC70"/><text x="18" y="216">#E5EC70</text>
+      <path d="M40 22V68M17 45H63M24 29L56 61M24 61L56 29" stroke="black" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
